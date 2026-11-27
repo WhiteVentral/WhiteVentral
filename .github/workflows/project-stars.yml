@@ -1,0 +1,40 @@
+name: Update project stars
+
+on:
+  schedule:
+    - cron: '17 0,12 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/project-stars.yml'
+      - 'scripts/update_project_stars.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: project-stars
+
+jobs:
+  update:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Generate the Star card
+        run: python3 scripts/update_project_stars.py
+
+      - name: Publish the updated card
+        run: |
+          git add assets/project-stars.svg assets/project-stars.csv
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update project Star stats'
+          git push origin HEAD
