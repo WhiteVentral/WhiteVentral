@@ -14,3 +14,8 @@ Here are some ideas to get you started:
 - 😄 Pronouns: ...
 - ⚡ Fun fact: ...
 -->
+
+
+[![Current project Star total, today's count, and a 30-day chart](assets/project-stars.svg)](assets/project-stars.csv)
+
+Counts cover my public repositories and the [VideoTED collaboration](https://github.com/0xiaoFu0/Video-TED). Daily counts group current Stars by the date they were given.
